@@ -1,3 +1,4 @@
+import path from 'path';
 import { PrismaClient } from '../../generated/prisma/client';
 import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import { Car } from '../types/car';
@@ -7,7 +8,12 @@ const globalForPrisma = global as unknown as { prisma: PrismaClient };
 export const prisma =
   globalForPrisma.prisma ||
   (() => {
-    const adapter = new PrismaBetterSqlite3({ url: 'file:dev.db' });
+    // Resolve absolute path so Next.js bundles the file and SQLite can locate it at runtime
+    const dbPath = path.join(process.cwd(), 'dev.db');
+    const adapter = new PrismaBetterSqlite3({ 
+      url: `file:${dbPath}`,
+      readonly: true // Native better-sqlite3 read-only option to bypass Vercel write permissions
+    });
     return new PrismaClient({ adapter, log: ['error'] });
   })();
 
