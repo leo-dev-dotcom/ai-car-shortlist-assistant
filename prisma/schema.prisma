@@ -1,0 +1,29 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+model Car {
+  id                String   @id
+  make              String
+  model             String
+  variant           String
+  price             Float    // Ex-showroom in Lakhs INR
+  mileage           Float    // kmpl or km/charge
+  safetyRating      Int      // GNCAP rating
+  fuelType          String   // 'Petrol' | 'Diesel' | 'CNG' | 'EV' | 'Hybrid'
+  transmission      String   // 'Manual' | 'Automatic' | 'Both'
+  seatingCapacity   Int
+  bodyType          String   // 'Hatchback' | 'Sedan' | 'Compact SUV' | 'Mid SUV' | 'Premium SUV' | 'EV'
+  featuresJson      String   // JSON stringified array of features
+  prosJson          String   // JSON stringified array of pros
+  consJson          String   // JSON stringified array of cons
+  userReviewSummary String
+  resaleValue       String   // 'Excellent' | 'Good' | 'Average'
+  maintenance       String   // 'Low' | 'Medium' | 'High'
+  performance       String   // 'High' | 'Medium' | 'Eco'
+}
